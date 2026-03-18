@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Battle Arena</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Auth Screen -->
+        <div id="auth-screen" class="screen active">
+            <h1 class="logo">TANK BATTLE ARENA</h1>
+            <div class="auth-box">
+                <div class="tabs">
+                    <button id="tab-login" class="active">Login</button>
+                    <button id="tab-register">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit" class="btn primary">ENTER ARENA</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="hidden">
+                    <input type="text" id="reg-username" placeholder="Username" required>
+                    <input type="email" id="reg-email" placeholder="Email" required>
+                    <input type="password" id="reg-password" placeholder="Password" required>
+                    <button type="submit" class="btn primary">CREATE ACCOUNT</button>
+                </form>
+
+                <p id="auth-error" class="error-msg"></p>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="menu-screen" class="screen hidden">
+            <h1 class="logo">TANK BATTLE ARENA</h1>
+            <div class="user-info">
+                Welcome, <span id="current-username">Soldier</span> 
+                <button id="btn-logout" class="btn small">Log Out</button>
+                <button id="btn-admin" class="btn small hidden">Dashboard</button>
+            </div>
+            
+            <div class="menu-options">
+                <button id="btn-mode-ai" class="btn block">Single Player vs AI</button>
+                <button id="btn-mode-local" class="btn block">Local Multiplayer</button>
+                <button id="btn-mode-sandbox" class="btn block secondary">Practice Sandbox</button>
+                <button id="btn-leaderboard" class="btn block outline">Leaderboard</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen hidden">
+            <h2>TOP COMMANDERS</h2>
+            <table id="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Score</th>
+                        <th>Mode</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <!-- Data here -->
+                </tbody>
+            </table>
+            <button id="btn-back-lb" class="btn secondary">Back to Menu</button>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-screen" class="screen hidden">
+            <h2>COMMAND CENTER (ADMIN)</h2>
+            <div class="admin-stats">
+                <div class="stat-box">Total Users: <span id="stat-users">0</span></div>
+                <div class="stat-box">Total Games: <span id="stat-games">0</span></div>
+                <div class="stat-box">High Score: <span id="stat-high">0</span></div>
+            </div>
+            
+            <button id="btn-reset-leaderboard" class="btn alert">Reset All Scores</button>
+            <button id="btn-back-admin" class="btn secondary">Back to Menu</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-hud">
+                <div id="player1-hud" class="player-hud">
+                    <h3>P1 [W A S D + SPACE]</h3>
+                    <div class="health-bar"><div id="p1-health" class="health-fill"></div></div>
+                    <div class="score">Score: <span id="p1-score">0</span></div>
+                </div>
+                
+                <h2 id="game-timer">03:00</h2>
+                <h2 id="game-message" class="hidden">GAME OVER</h2>
+                
+                <div id="player2-hud" class="player-hud">
+                    <h3>P2 [ARROWS + ENTER]</h3>
+                    <div class="health-bar"><div id="p2-health" class="health-fill"></div></div>
+                    <div class="score">Score: <span id="p2-score">0</span></div>
+                </div>
+            </div>
+            
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            
+            <div class="game-controls">
+                <button id="btn-quit-game" class="btn secondary">Surrender</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tank.js"></script>
+    <script src="js/bullet.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/aiEnemy.js"></script>
+    <script src="js/gameState.js"></script>
+    <script src="js/gameEngine.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
